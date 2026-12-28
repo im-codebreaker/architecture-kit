@@ -25,7 +25,7 @@ architecture-kit/
 ├── arc42/
 │   └── template.md            # arc42, light: sections 1, 3, 4, 5, 8, 9, 11
 ├── c4/
-│   └── example.dsl            # Structurizr DSL workspace (context + containers)
+│   └── workspace.dsl          # Structurizr DSL example (context + containers)
 ├── fitness/
 │   └── .dependency-cruiser.cjs
 ├── agents/
@@ -40,9 +40,9 @@ Folders are added as their templates are written; anything listed above but miss
 1. **Copy what you need** into your project (usually `docs/architecture/`): the ADR template, the arc42 skeleton, the DSL workspace.
 2. **Pick at most three driving characteristics** (performance, availability, evolvability…) and write them at the top of the arc42 document. Every later decision is judged against them.
 3. **Write an ADR for every non-trivial decision**, numbered (`0001-use-postgres.md`), never edited after acceptance — supersede it with a new one instead.
-4. **Draw C4 level 1 and 2** in the DSL; render with Structurizr Lite or the CLI:
+4. **Draw C4 level 1 and 2** in the DSL; render with Structurizr (see [`c4/`](c4/README.md)):
    ```bash
-   docker run -it --rm -p 8080:8080 -v "$PWD/c4:/usr/local/structurizr" structurizr/lite
+   docker run -it --rm -p 127.0.0.1:8080:8080 -v "$PWD/c4:/usr/local/structurizr" structurizr/structurizr local
    ```
 5. **Turn boundaries into fitness functions** with dependency-cruiser and run them in CI:
    ```bash
