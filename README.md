@@ -51,7 +51,7 @@ Folders are added as their templates are written; anything listed above but miss
    npm install --save-dev dependency-cruiser typescript
    npx depcruise src --config .dependency-cruiser.cjs
    ```
-6. **Hand `AGENTS.md` to your coding agents** so the boundaries in your ADRs are respected in the code they write.
+6. **Copy [`AGENTS.md`](agents/AGENTS.md) to the root of your project** (see [`agents/`](agents/README.md)) so the boundaries in your ADRs are respected in the code they write.
 
 ## Principles
 
