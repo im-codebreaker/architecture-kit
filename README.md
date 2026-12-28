@@ -27,7 +27,8 @@ architecture-kit/
 ├── c4/
 │   └── workspace.dsl          # Structurizr DSL example (context + containers)
 ├── fitness/
-│   └── .dependency-cruiser.cjs
+│   ├── .dependency-cruiser.cjs # rules on imports
+│   └── example/               # tiny shop that respects them
 ├── agents/
 │   └── AGENTS.md              # boundaries and conventions for coding agents
 └── katas/                     # worked architecture katas using the templates
@@ -44,9 +45,11 @@ Folders are added as their templates are written; anything listed above but miss
    ```bash
    docker run -it --rm -p 127.0.0.1:8080:8080 -v "$PWD/c4:/usr/local/structurizr" structurizr/structurizr local
    ```
-5. **Turn boundaries into fitness functions** with dependency-cruiser and run them in CI:
+5. **Turn boundaries into fitness functions** with dependency-cruiser and run them in CI (see [`fitness/`](fitness/README.md)):
    ```bash
-   npx depcruise src --config fitness/.dependency-cruiser.cjs
+   cp path/to/architecture-kit/fitness/.dependency-cruiser.cjs .
+   npm install --save-dev dependency-cruiser typescript
+   npx depcruise src --config .dependency-cruiser.cjs
    ```
 6. **Hand `AGENTS.md` to your coding agents** so the boundaries in your ADRs are respected in the code they write.
 

@@ -1,0 +1,13 @@
+{
+  "name": "fitness-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "arch": "depcruise src --config ../.dependency-cruiser.cjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "dependency-cruiser": "^18.9.1",
+    "typescript": "^7.1.2"
+  }
+}
