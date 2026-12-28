@@ -63,6 +63,22 @@ src/<module>/
 
 > **Check the number of modules in the output.** Without a compatible TypeScript version, dependency-cruiser ignores the `.ts` files, displays `0 modules` and still exits with code 0.
 
+### Path aliases with Vite
+
+dependency-cruiser reads aliases such as `@/pricing` from the TypeScript config, not from `vite.config.ts`. In a project created with Vite, they are often declared in `tsconfig.app.json`:
+
+```jsonc
+"paths": { "@/*": ["./src/*"] }
+```
+
+Point the config to that file, otherwise every `@/` import is reported by `not-to-unresolvable`:
+
+```js
+tsConfig: { fileName: 'tsconfig.app.json' },
+```
+
+The rules do not change: `@/pricing` is allowed, and `@/pricing/domain/discounts` is rejected, in `.vue` files too.
+
 ## What the rules do not see
 
 - **Packages and Node APIs.** `domain/` can still import `stripe` or `node:fs` directly.
